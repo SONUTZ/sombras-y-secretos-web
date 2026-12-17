@@ -29,6 +29,70 @@
 .object{--pose:rotateY(-23deg) rotateX(13deg);--hover:rotateY(18deg) rotateX(4deg)}
 .object i:nth-child(-n+3){inset:1% 16%;border:2px solid var(--accent);border-radius:49%;box-shadow:inset 0 0 22px var(--glow),0 0 20px var(--glow);opacity:.68}.object i:nth-child(2){transform:translateZ(41px) scale(.85)}.object i:nth-child(3){transform:translateZ(76px) scale(.68)}.object b{inset:29% 31%;background:radial-gradient(circle at 37% 33%,#fff2ff,#b65cc2 41%,#28163b 65%);border-radius:50%;transform:translateZ(16px);box-shadow:0 0 32px var(--glow)}.object i:last-child{inset:77% 9% -4%;background:linear-gradient(145deg,#453456,#130c1e);clip-path:polygon(0 85%,26% 23%,35% 61%,55% 0,70% 53%,85% 25%,100% 100%);transform:translateZ(100px)}
 
+  /* Fondo editorial de la portada */
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #111a25;
+}
+.cover-image,
+.cover::before {
+  position: absolute;
+  inset: 0;
+}
+.cover-image {
+  z-index: -2;
+}
+.cover-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--cover-focus, 52%);
+}
+.cover::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .83) 31%, rgba(6, 12, 22, .40) 60%, rgba(6, 12, 22, .12) 100%);
+}
+.cover .hero {
+  padding-block: clamp(44px, 6vw, 85px);
+}
+.cover .topic,
+.cover .hero p {
+  color: #f0f5fb;
+}
+.cover .cta {
+  color: #101928;
+  background: #fff;
+  border-color: #fff;
+}
+.cover .cta:focus-visible {
+  outline-color: #fff;
+}
+.cover .stage {
+  border-color: rgba(255, 255, 255, .58);
+  background: radial-gradient(ellipse at 48% 45%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 70%), rgba(11, 20, 33, .25);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .22);
+}
+.cover + .read {
+  margin-top: 16px;
+  border-top: 0;
+}
+@media (max-width: 720px) {
+  .cover-image img {
+    object-position: var(--cover-mobile-focus, 58%) center;
+  }
+  .cover::before {
+    background: linear-gradient(180deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .85) 36%, rgba(6, 12, 22, .24) 74%, rgba(6, 12, 22, .42) 100%);
+  }
+  .cover .stage {
+    max-height: 290px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -39,8 +103,13 @@
       <nav aria-label="Principal"><a href="#lecturas">Lecturas</a><a href="https://sombrasysecretosenelmundo.blogspot.com/">Blog original ↗</a></nav>
     </div>
   </header>
-  <main id="contenido" class="shell">
-    <section class="hero" aria-labelledby="portada">
+  <main id="contenido">
+    <div class="cover" style="--cover-focus:49%;--cover-mobile-focus:64%">
+      <picture class="cover-image" aria-hidden="true">
+        <source media="(max-width: 720px)" srcset="./fondo-movil.webp">
+        <img src="./fondo-escritorio.webp" alt="" width="1440" height="960" fetchpriority="high">
+      </picture>
+    <section class="hero shell" aria-labelledby="portada">
       <div>
         <div class="topic">Relatos y folclore</div>
         <h1 id="portada">Historias para leer de noche</h1>
@@ -51,7 +120,8 @@
         <div class="floor"></div><div class="object"><i></i><i></i><i></i><b></b><i></i></div>
       </div>
     </section>
-    <section id="lecturas" class="read" aria-labelledby="titulo-lecturas">
+    </div>
+    <section id="lecturas" class="read shell" aria-labelledby="titulo-lecturas">
       <h2 id="titulo-lecturas">Lecturas del blog</h2>
       <div class="cards">
         <article class="card">
@@ -71,7 +141,7 @@
         </article>
       </div>
     </section>
-    <section class="guide" aria-labelledby="titulo-guia">
+    <section class="guide shell" aria-labelledby="titulo-guia">
       <h2 id="titulo-guia">Antes de cerrar la historia</h2>
       <p>Una historia cambia cuando viaja de boca en boca. Fíjate en quién la cuenta, dónde se sitúa y qué detalles se conservan entre versiones.</p>
     </section>
